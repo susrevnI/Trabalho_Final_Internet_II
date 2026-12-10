@@ -1,0 +1,11 @@
+{
+  "name": "sistema-gerenciamento-eventos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema acadêmico de gerenciamento de eventos com HTML, CSS, JavaScript e Supabase REST via fetch.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}

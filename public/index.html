@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema simples de gerenciamento de eventos acadêmicos e pessoais.">
+  <title>Eventa | Gerenciamento de eventos</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="scripts/config.js"></script>
+  <script src="scripts/script.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Eventa - início"><span class="brand-mark">E</span><span>eventa<span class="brand-dot">.</span></span></a>
+    <span class="topbar-label"><span class="status-dot"></span> Gerenciamento de eventos</span>
+  </header>
+
+  <main class="container" id="inicio">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">ORGANIZE, ACOMPANHE, REALIZE</p>
+        <h1>Seus eventos,<br><span>em um só lugar.</span></h1>
+        <p class="hero-copy">Cadastre e gerencie seus eventos de forma simples e organizada.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="art-calendar"><span>EVENTO</span><strong>+</strong><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span></div>
+    </section>
+
+    <section class="stats" aria-label="Resumo dos eventos">
+      <div class="stat-card"><span class="stat-icon purple">▦</span><div><span class="stat-label">Eventos cadastrados</span><strong id="totalEventos">—</strong></div></div>
+      <div class="stat-card"><span class="stat-icon green">✓</span><div><span class="stat-label">Eventos encontrados</span><strong id="eventosEncontrados">—</strong></div></div>
+    </section>
+
+    <div id="mensagem" class="message" role="status" aria-live="polite" hidden></div>
+
+    <section class="workspace">
+      <section class="panel form-panel" aria-labelledby="tituloFormulario">
+        <div class="section-heading"><div><p class="eyebrow">DETALHES DO EVENTO</p><h2 id="tituloFormulario">Novo evento</h2></div><span class="heading-icon">＋</span></div>
+        <p class="muted">Preencha os dados abaixo para adicionar um evento à sua agenda.</p>
+        <form id="formEvento">
+          <input type="hidden" id="eventoId">
+          <label for="nome">Nome do evento <span class="required">*</span></label>
+          <input type="text" id="nome" name="nome" maxlength="120" placeholder="Ex.: Semana de Tecnologia" required>
+          <div class="field-row">
+            <div class="field-group"><label for="dataEvento">Data <span class="required">*</span></label><input type="date" id="dataEvento" name="dataEvento" required></div>
+            <div class="field-group"><label for="local">Local <span class="required">*</span></label><input type="text" id="local" name="local" maxlength="160" placeholder="Ex.: Auditório central" required></div>
+          </div>
+          <label for="descricao">Descrição <span class="optional">(opcional)</span></label>
+          <textarea id="descricao" name="descricao" rows="4" maxlength="1000" placeholder="Adicione detalhes importantes sobre o evento..."></textarea>
+          <div class="form-actions"><button type="submit" class="button button-primary" id="botaoSalvar"><span>＋</span> Cadastrar evento</button><button type="button" class="button button-quiet" id="botaoCancelar" hidden>Cancelar edição</button></div>
+          <p class="form-note"><span class="required">*</span> Campos obrigatórios</p>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="tituloLista">
+        <div class="section-heading list-heading"><div><p class="eyebrow">SUA AGENDA</p><h2 id="tituloLista">Eventos cadastrados</h2></div><button type="button" id="botaoAtualizar" class="button button-icon" title="Atualizar lista" aria-label="Atualizar lista">↻</button></div>
+        <div class="search-box"><span aria-hidden="true">⌕</span><input type="search" id="pesquisa" placeholder="Pesquisar evento pelo nome..." aria-label="Pesquisar evento pelo nome"><button id="limparPesquisa" type="button" aria-label="Limpar pesquisa" title="Limpar pesquisa">×</button></div>
+        <div class="list-meta"><span id="textoResultados">Carregando eventos...</span><span class="live-label"><span class="status-dot"></span> Supabase</span></div>
+        <div id="listaEventos" class="event-list" aria-live="polite"><div class="loading"><span class="spinner"></span> Carregando eventos...</div></div>
+        <div class="list-footer"><span>Gerencie seus compromissos com facilidade.</span></div>
+      </section>
+    </section>
+    <footer><span><strong>eventa.</strong> Sistema de gerenciamento de eventos</span><span>Projeto acadêmico · HTML, CSS, JavaScript e Supabase REST</span></footer>
+  </main>
+
+  <dialog id="dialogExcluir" class="confirm-dialog">
+    <div class="dialog-icon">!</div><h2>Excluir evento?</h2><p>Esta ação não pode ser desfeita. O evento será removido do banco de dados.</p>
+    <div class="dialog-actions"><button type="button" id="cancelarExclusao" class="button button-quiet">Cancelar</button><button type="button" id="confirmarExclusao" class="button button-danger">Excluir evento</button></div>
+  </dialog>
+</body>
+</html>
